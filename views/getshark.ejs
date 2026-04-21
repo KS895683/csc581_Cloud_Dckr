@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Sharks - Kathy's Collection</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <style>
+        body { padding-top: 20px; }
+        .caption { font-weight: bold; margin-bottom: 10px; }
+        img { max-width: 100%; margin-top: 10px; border-radius: 5px; }
+        .shark-item { background: #f8f9fa; margin-bottom: 10px; padding: 10px; border-radius: 5px; }
+        .navbar-brand { font-weight: bold; }
+        footer { margin-top: 40px; text-align: center; color: #666; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="/"> Shark Info – Kathy's Version</a>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4">
+                <p>
+                    <div class="caption">Some sharks are known to be dangerous to humans, though many more are not. The sawshark, for example, is not considered a threat to humans.</div>
+                    <img src="https://assets.digitalocean.com/articles/docker_node_image/sawshark.jpg" alt="Sawshark" class="img-fluid">
+                </p>
+            </div>
+            <div class="col-lg-4">
+                <p>
+                    <div class="caption">Other sharks are known to be friendly and welcoming!</div>
+                    <img src="https://assets.digitalocean.com/articles/docker_node_image/sammy.png" alt="Sammy the Shark" class="img-fluid">
+                </p>
+            </div>
+            <div class="col-lg-4">
+                <div class="caption">Your Sharks – Kathy Sunday's Collection</div>
+                <% if (sharks.length === 0) { %>
+                    <p>No sharks yet. Add your first shark above!</p>
+                <% } else { %>
+                    <% sharks.forEach(function(shark) { %>
+                        <div class="shark-item">
+                            <strong><%= shark.name %></strong><br>
+                            Character: <%= shark.character %>
+                        </div>
+                    <% }); %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Shark Info App – Created by Kathy Sunday for CSC581-01</p>
+        <a href="/sharks" class="btn btn-sm btn-secondary">Add Another Shark</a>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shark Info - Kathy's Version</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 2rem; max-width: 800px; margin: 0 auto; }
+        .shark { border: 1px solid #ccc; margin: 1rem 0; padding: 1rem; border-radius: 5px; }
+        .shark strong { color: #0066cc; }
+        input { margin: 0.5rem; padding: 0.5rem; }
+        button { padding: 0.5rem 1rem; background-color: #0066cc; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #0052a3; }
+        .name-badge { color: #0066cc; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🦈 Shark Info – <span class="name-badge">Kathy's Version</span></h1>
+    
+    <h2>Add a New Shark</h2>
+    <form action="/sharks/addshark" method="post">
+        <input type="text" name="name" placeholder="Shark name" required>
+        <input type="text" name="character" placeholder="Character" required>
+        <button type="submit">Add Shark</button>
+    </form>
+    
+    <h2>All Sharks in Database</h2>
+    <% if (sharks.length === 0) { %>
+        <p>No sharks yet. Add your first shark above!</p>
+    <% } else { %>
+        <% sharks.forEach(shark => { %>
+            <div class="shark">
+                <strong><%= shark.name %></strong><br>
+                Character: <%= shark.character %>
+            </div>
+        <% }); %>
+    <% } %>
+</body>
+</html>

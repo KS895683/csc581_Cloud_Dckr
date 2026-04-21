@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shark Info - Kathy's Version</title>
+    <!-- Bootstrap 4 CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <style>
+        body { padding-top: 20px; }
+        .caption { font-weight: bold; margin-bottom: 10px; }
+        img { max-width: 100%; margin-top: 10px; border-radius: 5px; }
+        .navbar-brand { font-weight: bold; }
+        footer { margin-top: 40px; text-align: center; color: #666; }
+        .shark-list { margin-top: 30px; }
+        .shark-item { background: #f8f9fa; padding: 10px; margin: 10px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="/sharks">🦈 Shark Info – Kathy's Version</a>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4">
+                <p>
+                    <div class="caption">Some sharks are known to be dangerous to humans, though many more are not. The sawshark, for example, is not considered a threat to humans.</div>
+                    <img src="https://assets.digitalocean.com/articles/docker_node_image/sawshark.jpg" alt="Sawshark" class="img-fluid">
+                </p>
+            </div>
+            <div class="col-lg-4">
+                <p>
+                    <div class="caption">Other sharks are known to be friendly and welcoming!</div>
+                    <img src="https://assets.digitalocean.com/articles/docker_node_image/sammy.png" alt="Sammy the Shark" class="img-fluid">
+                </p>
+            </div>
+            <div class="col-lg-4">
+                <p>
+                    <form action="/sharks/addshark" method="post">
+                        <div class="caption">Enter Your Shark – Add to Kathy's Collection</div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Shark Name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Shark Character" name="character" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Shark</button>
+                    </form>
+                </p>
+            </div>
+        </div>
+        
+        <!-- Display Sharks Section -->
+        <div class="row shark-list">
+            <div class="col-12">
+                <h3>All Sharks in Database (Total: <%= sharks.length %>)</h3>
+                <% if (sharks.length === 0) { %>
+                    <p>No sharks yet. Add your first shark above!</p>
+                <% } else { %>
+                    <% sharks.forEach(function(shark) { %>
+                        <div class="shark-item">
+                            <strong><%= shark.name %></strong><br>
+                            Character: <%= shark.character %>
+                        </div>
+                    <% }); %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Shark Info App – created by Kathy for CSC581</p>
+    </footer>
+</body>
+</html>
